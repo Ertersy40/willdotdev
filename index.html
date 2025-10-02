@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Head-tracked 3D illusion</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <!-- Silence the favicon 404 -->
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+</head>
+<body>
+  <!-- inside <body>, above the viewport -->
+  <button id="startBtn" style="position:fixed;left:12px;top:12px;z-index:10">
+    Start head tracking
+  </button>
+  <small style="position:fixed;left:12px;top:48px;opacity:.7;z-index:10">
+    If it stops, click Start again. Disable video-blocking extensions.
+  </small>
+
+  <div class="viewport" id="viewport">
+  <div class="world" id="world">
+    <!-- TUNNEL -->
+    <div class="tunnel">
+      <div class="ray-layer lz1">
+        <div class="ray tl"></div>
+        <div class="ray tr"></div>
+        <div class="ray bl"></div>
+        <div class="ray br"></div>
+      </div>
+      <div class="ray-layer lz2">
+        <div class="ray tl"></div>
+        <div class="ray tr"></div>
+        <div class="ray bl"></div>
+        <div class="ray br"></div>
+      </div>
+      <div class="ray-layer lz3">
+        <div class="ray tl"></div>
+        <div class="ray tr"></div>
+        <div class="ray bl"></div>
+        <div class="ray br"></div>
+      </div>
+    </div>
+
+    <!-- your existing content -->
+    <div class="cube">
+      <div class="face front"></div>
+      <div class="face back"></div>
+      <div class="face right"></div>
+      <div class="face left"></div>
+      <div class="face top"></div>
+      <div class="face bottom"></div>
+    </div>
+    <div class="layer l1"></div>
+    <div class="layer l2"></div>
+    <div class="layer l3"></div>
+  </div>
+</div>
+
+  <div class="hud">
+    headX: <span id="hx">50</span>% |
+    headY: <span id="hy">50</span>% |
+    eyeZ: <span id="hz">800</span>px |
+    FPS: <span id="fps">0</span>
+  </div>
+
+  <!-- Set display:block in CSS if you want to see the preview -->
+  <video id="video" class="preview" autoplay playsinline muted></video>
+
+  <!-- Load our app as an ES module -->
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

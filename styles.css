@@ -1,0 +1,162 @@
+:root {
+  --eyeZ: 800px;
+  --headX: 50%;
+  --headY: 50%;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  background: #0b0e14;
+  color: #cbd5e1;
+  font: 14px/1.4 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  overflow: hidden;
+}
+
+.viewport {
+  width: 100vw;
+  height: 100vh;
+  perspective: var(--eyeZ);
+  perspective-origin: var(--headX) var(--headY);
+  transform-style: preserve-3d;
+}
+
+.world {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.cube {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform-style: preserve-3d;
+  width: 200px;
+  height: 200px;
+  transform: translate3d(-100px, -100px, -500px) rotateX(15deg) rotateY(25deg);
+}
+.face {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  background: linear-gradient(#3b82f6, #06b6d4);
+  opacity: 0.9;
+  border: 1px solid rgba(255,255,255,0.2);
+  box-shadow: 0 0 30px rgba(0,0,0,0.25) inset;
+}
+.face.front  { transform: translateZ(100px); }
+.face.back   { transform: rotateY(180deg) translateZ(100px); }
+.face.right  { transform: rotateY(90deg) translateZ(100px); }
+.face.left   { transform: rotateY(-90deg) translateZ(100px); }
+.face.top    { transform: rotateX(90deg) translateZ(100px); }
+.face.bottom { transform: rotateX(-90deg) translateZ(100px); }
+
+.layer {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 600px;
+  height: 400px;
+  margin: -200px 0 0 -300px;
+  transform-style: preserve-3d;
+  border: 1px solid rgba(255,255,255,0.08);
+  background:
+    radial-gradient(circle at 30% 40%, rgba(255,255,255,0.07), transparent 60%),
+    radial-gradient(circle at 70% 60%, rgba(255,255,255,0.04), transparent 60%);
+}
+.layer.l1 { transform: translateZ(-200px); }
+.layer.l2 { transform: translateZ(-800px); }
+.layer.l3 { transform: translateZ(-1400px); }
+
+.hud {
+  position: fixed;
+  left: 12px;
+  bottom: 12px;
+  padding: 8px 10px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 8px;
+  backdrop-filter: blur(4px);
+  pointer-events: none;
+}
+
+/* Hidden by default. Change to block to preview webcam feed. */
+.preview {
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+  width: 180px;
+  height: 135px;
+  border: 1px solid rgb(209, 84, 84);
+  opacity: 0.75;
+  display: none;
+}
+
+
+:root {
+  /* existing vars */
+  --eyeZ: 800px;
+  --headX: 50%;
+  --headY: 50%;
+
+  /* Vanishing point in screen coordinates.
+     Default to center. You can bind it to head later. */
+  --vpX: 50%;
+  --vpY: 50%;
+
+  /* styling for rays */
+  --rayColor: rgba(255, 255, 255, 0.507);
+  --rayEdge: rgb(0, 0, 0);
+}
+
+/* Tunnel container */
+.tunnel, .ray-layer {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+/* Depth for parallax */
+.ray-layer.lz1 { transform: translateZ(-200px); }
+.ray-layer.lz2 { transform: translateZ(-800px); }
+.ray-layer.lz3 { transform: translateZ(-1600px); }
+
+/* A ray is a full-screen panel clipped to a triangle that connects one corner to the vanishing point */
+.ray {
+  position: absolute;
+  inset: 0;
+  /* background:
+    radial-gradient(200% 200% at var(--vpX) var(--vpY),
+      rgba(255,255,255,0.25) 0%,
+      rgba(255,255,255,0.05) 25%,
+      transparent 55%)
+    ,
+    linear-gradient(to bottom, transparent, rgba(255,255,255,0.04)); */
+  box-shadow: inset 0 0 0 1px var(--rayEdge);
+}
+
+/* Triangles to each corner using clip-path polygons with CSS vars for the apex */
+.ray.tl { /* top-left corner to VP */
+  clip-path: polygon(0% 0%, var(--vpX) var(--vpY), 0% 100%);
+  background-color: var(--rayColor);
+}
+.ray.tr { /* top-right */
+  clip-path: polygon(100% 0%, var(--vpX) var(--vpY), 0% 0%);
+  background-color: var(--rayColor);
+}
+.ray.bl { /* bottom-left */
+  clip-path: polygon(0% 100%, var(--vpX) var(--vpY), 100% 100%);
+  background-color: var(--rayColor);
+}
+.ray.br { /* bottom-right */
+  clip-path: polygon(100% 100%, var(--vpX) var(--vpY), 100% 0%);
+  background-color: var(--rayColor);
+}
+
+/* Subtle motion helps the tunnel read even when you are still */
+.ray-layer {
+  mix-blend-mode: screen;
+  opacity: 0.4;
+}
